@@ -248,10 +248,10 @@
   설명 목록(Definition List)을 만들기 위한 기본 문법입니다.
   구조는 다음과 같습니다:
 
-  <dl>              : 설명 목록 전체를 감싸는 태그 (description list)
-    <dt></dt>       : 설명할 항목 또는 용어 (definition term)
-    <dd></dd>       : 해당 항목에 대한 설명 (definition description)
-  </dl>
+<dl>              : 설명 목록 전체를 감싸는 태그 (description list)
+  <dt></dt>       : 설명할 항목 또는 용어 (definition term)
+  <dd></dd>       : 해당 항목에 대한 설명 (definition description)
+</dl>
 
 
   예: 간단한 사람 정보 출력
