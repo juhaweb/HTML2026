@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캐스케이딩 스타일 시트</title>
+<meta name="claude:search" content="CSS 입문 개념 정리 페이지. 캐스케이딩의 뜻, 스타일 우선순위 세 단계, 스타일 상속, 06장 요약표와 마무리 문제를 다룬다. 계단 버튼으로 스타일을 켜고 끄며 어떤 것이 이기는지 보고 문제를 풀 수 있는 주황색 수업용 노트, 치트 시트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0f0a);--ink:light-dark(#2a0f05,#ffeee5);--soft:light-dark(#ffe6d8,#351a10);--hot:light-dark(#f46a2e,#a83408);--hotink:light-dark(#2a0f05,#fff);--line:light-dark(#e9b79d,#6b3a26);--code:light-dark(#fff,#140906);--sel:light-dark(#a3134f,#ff9dc0);--prop:light-dark(#b03a00,#ffb088);--val:light-dark(#17632f,#8fdca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.08}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:23px}
+p{margin:0 0 1em;max-width:42em}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1160px)/2),5vw)}
+.soft{background:var(--soft)}.hot{background:var(--hot);color:var(--hotink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+code,pre{font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace}
+pre{margin:0;padding:18px;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:15px;line-height:1.75}
+p code,li code,td code,dd code{font-size:.92em;font-weight:600;overflow-wrap:anywhere}
+.s{color:var(--sel);font-weight:600}.p{color:var(--prop);font-weight:600}.v{color:var(--val);font-weight:600}.c{opacity:.72}
+mark{background:var(--hot);color:var(--hotink);border-radius:4px;padding:2px 4px}
+button{font:600 16px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:22px;background:transparent;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px;font-weight:600}
+.cap button{font-size:14px;padding:4px 14px;border-width:1px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.view{color-scheme:light;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 10px 0 #0003}
+.view .bar{background:#2a0f05;color:#fff;padding:8px 16px;font-size:15px}
+#demo{padding:20px;text-align:center}#demo p{margin:0;font:400 clamp(34px,6vw,52px)/1.2 Jua,sans-serif}
+#demo svg{display:block;width:min(100%,250px);margin:0 auto 6px}
+.stairs{display:grid;gap:6px}
+.stairs button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:center;border-radius:10px;text-align:start;opacity:.75}
+.stairs button:nth-child(2){margin-left:5%}.stairs button:nth-child(3){margin-left:10%}.stairs button:nth-child(4){margin-left:15%}.stairs button:nth-child(5){margin-left:20%}
+.stairs code{font-size:14px}
+.stairs button[aria-pressed=true]{background:#fff;color:#2a0f05;border-color:#fff;opacity:1}
+.stairs button.win{background:#2a0f05;color:#fff;border-color:#2a0f05}
+</style>
+<style id="rules"></style>
+<header class="band hot hero">
+  <div>
+    <h1>캐스케이딩 스타일 시트</h1>
+    <p>한 요소에 스타일이 여러 개 겹치면 <b>우선순위가 가장 높은 것</b>이 적용됩니다. 이 규칙이 CSS의 C, 캐스케이딩(cascading)입니다.</p>
+    <p>계단을 눌러 스타일을 켜고 꺼 보세요. 켜진 것 중 맨 위가 이깁니다.</p>
+    <div class="stairs" id="stairs">
+      <button aria-pressed="false">!important <code>brown</code></button>
+      <button aria-pressed="false">인라인 스타일 <code>red</code></button>
+      <button aria-pressed="true" class="win">id 스타일 <code>purple</code></button>
+      <button aria-pressed="true">클래스 스타일 <code>green</code></button>
+      <button aria-pressed="true">타입 스타일 <code>blue</code></button>
+    </div>
+  </div>
+  <div class="view">
+    <div class="bar" id="msg" aria-live="polite">적용된 스타일: id 스타일, color: purple</div>
+    <div id="demo"><p id="best" class="sweet"><svg viewBox="80 15 250 172" aria-hidden="true"><path fill="currentColor" d="M200 44c62-8 108 24 108 68 0 40-46 64-108 64S92 152 92 112c0-44 46-76 108-68z"/><path d="M296 84c8 10 12 18 12 28 0 40-46 64-108 64-42 0-76-11-94-31 80 22 178 4 190-61z" fill="#0003"/><path d="M122 92c8-16 24-26 42-30" stroke="#fff9" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M206 34c20-26 56-26 78-10-20 22-54 28-78 10z" fill="#2f8a47"/><path d="M200 48c-2-12 0-20 6-28" stroke="#5a3a1a" stroke-width="7" stroke-linecap="round" fill="none"/></svg>레드향</p></div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:#2a0f05;color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(8px,calc((100vw - 1190px)/2))}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-bottom:24px}
+.duo>div{padding:26px;border-radius:14px;background:var(--soft)}.duo>div+div{background:var(--hot);color:var(--hotink)}.duo h3{font-size:28px}.duo p{margin:0}
+</style>
+<nav aria-label="목차"><a href="#mean">캐스케이딩의 뜻</a><a href="#rank">우선순위</a><a href="#try">예제 풀이</a><a href="#inherit">상속</a><a href="#sum">06장 정리</a><a href="#work">마무리 문제</a><a href="#quiz">확인 문제</a></nav>
+
+<section class="band" id="mean">
+  <h2>캐스케이딩은 위에서 아래로 흐른다는 뜻입니다</h2>
+  <p>스타일은 계단처럼 위에서 아래로 적용됩니다. 그래서 CSS는 ‘우선순위가 있는 스타일 시트’라고 이해하면 됩니다. 스타일끼리 부딪히지 않게 하는 원칙은 두 가지입니다.</p>
+  <div class="duo">
+    <div><h3>스타일 우선순위</h3><p>스타일이 겹칠 때 중요도와 적용 범위 등을 따져 무엇을 적용할지 정합니다.</p></div>
+    <div><h3>스타일 상속</h3><p>부모 요소의 스타일이 그 안에 든 자식 요소로 전달됩니다.</p></div>
+  </div>
+  <p>보통 ‘스타일 시트’라고 하면 CSS와 같은 뜻으로 씁니다.</p>
+</section>
+
+<style>
+.steps{padding:0;margin:0;list-style:none;counter-reset:n}
+.steps>li{counter-increment:n;position:relative;padding:28px 0 28px 64px;border-top:2px solid var(--line)}
+.steps>li::before{content:counter(n);position:absolute;left:0;top:24px;width:44px;height:44px;border-radius:50%;background:var(--hot);color:var(--hotink);font:400 24px/44px Jua,sans-serif;text-align:center}
+@media(max-width:600px){.steps>li{padding-left:0;padding-top:80px}}
+.fall{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.fall li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.fall li:nth-child(2){margin-left:4%}.fall li:nth-child(3){margin-left:8%}.fall li:nth-child(4){margin-left:12%}.fall li:nth-child(5){margin-left:16%}
+.fall li:first-child{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
+.fall b{font:400 20px Jua,sans-serif;margin-right:10px}
+.out{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.5}
+.out h4{font-size:28px;margin:0 0 14px}.out p{margin:0 0 10px;font-size:16px}
+.tip{padding:18px 20px;border:2px solid var(--line);border-radius:10px;max-width:none}
+</style>
+<section class="band soft" id="rank">
+  <h2>우선순위는 세 가지를 차례로 따집니다</h2>
+  <p>앞 단계에서 승부가 나면 끝입니다. 같을 때만 다음 단계로 넘어갑니다.</p>
+  <ol class="steps">
+    <li><h3>얼마나 중요한가?</h3>
+      <p>브라우저 화면에는 세 가지 스타일이 함께 쓰입니다. 교재가 설명하는 순서는 다음과 같습니다.</p>
+      <ul class="fall"><li><b>사용자 스타일</b>컴퓨터를 쓰는 사람이 지정</li><li><b>제작자 스타일</b>웹 문서를 만든 사람이 지정</li><li><b>브라우저 기본 스타일</b>브라우저가 미리 지정</li></ul>
+      <p>예를 들어 문서의 기본 배경은 흰색이지만 제작자가 회색으로 정하면 회색이 됩니다. 저시력 사용자가 윈도우 고대비 모드에서 검은 배경을 쓰면 검은색으로 보입니다.</p>
+      <p class="tip"><b>보충(교재 밖 내용):</b> CSS 표준에서 일반 규칙은 <b>제작자 스타일이 사용자 스타일보다 우선</b>합니다. 사용자 스타일이 이기는 것은 사용자가 <code>!important</code>를 붙였을 때입니다. 고대비 모드는 브라우저가 색을 강제로 바꾸는 별도 기능이라 사용자의 색이 보입니다.</p></li>
+    <li><h3>적용 범위는 어디까지인가?</h3>
+      <p>중요도가 같으면 <b>적용 범위가 좁을수록</b>, 즉 대상을 정확히 짚을수록 우선합니다. <code>!important</code>를 붙이면 그중 가장 앞섭니다.</p>
+      <ul class="fall"><li><b>!important</b>다른 스타일보다 먼저 적용</li><li><b>인라인 스타일</b><code>style</code> 속성을 쓴 그 태그 하나</li><li><b>id 스타일</b><code>#이름</code>, 문서에서 한 번</li><li><b>클래스 스타일</b><code>.이름</code>, 여러 곳에 사용 가능</li><li><b>타입 스타일</b><code>p</code>, 같은 태그 전부</li></ul>
+      <pre><span class="s">h1</span> { <span class="p">color</span>: <span class="v">brown</span> <mark>!important</mark>; }</pre>
+      <p style="margin-top:12px"><code>!important</code>는 값 뒤, 세미콜론 앞에 적습니다. 자주 쓰면 나중에 고치기 어려우니 꼭 필요할 때만 쓰세요.</p></li>
+    <li><h3>어느 것을 나중에 썼는가?</h3>
+      <p>중요도와 적용 범위까지 같으면 <b>나중에 작성한 스타일</b>이 먼저 작성한 것을 덮어씁니다.</p>
+      <div class="two"><div><div class="cap">CSS <button id="swap">순서 바꾸기</button></div><pre><span class="s">p</span> { <span class="p">color</span>: <span class="v" id="o1">black</span>; }
+<span class="s">p</span> { <span class="p">color</span>: <span class="v" id="o2">blue</span>; } <span class="c">/* 이긴다 */</span></pre></div>
+      <div><div class="cap">결과</div><div class="out"><p id="ores" style="color:blue;margin:0">껍질이 붉어 붙은 이름입니다.</p></div></div></div></li>
+  </ol>
+</section>
+
+<section class="band" id="try">
+  <h2>예제로 우선순위를 따져 봅시다</h2>
+  <p>결과를 보기 전에 네 줄의 글자색을 먼저 예상해 보세요.</p>
+  <div class="two"><div><div class="cap">HTML 파일 <button data-copy="c1">복사</button></div>
+<pre id="c1">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;상품 소개 페이지&lt;/title&gt;
+  &lt;style&gt;
+    <span class="s">p</span> {
+      <span class="p">color</span>: <span class="v">black</span>;
+    }
+    <span class="s">h1</span> {
+      <span class="p">color</span>: <span class="v">brown</span> <mark>!important</mark>;
+    }
+    <span class="s">p</span> {
+      <span class="p">color</span>: <span class="v">blue</span>;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 <mark>style="color: green;"</mark>&gt;레드향&lt;/h1&gt;
+  &lt;p <mark>style="color: red;"</mark>&gt;껍질이 붉어 붙은 이름입니다.&lt;/p&gt;
+  &lt;p&gt;한라봉과 귤을 교배했습니다.&lt;/p&gt;
+  &lt;p&gt;일반 귤보다 큽니다.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <div><div class="cap">결과</div><div class="out"><h4 style="color:brown">레드향</h4><p style="color:red">껍질이 붉어 붙은 이름입니다.</p><p style="color:blue">한라봉과 귤을 교배했습니다.</p><p style="color:blue">일반 귤보다 큽니다.</p></div>
+  <h3 style="margin-top:28px">왜 이런 색일까요?</h3>
+  <ul><li><b>제목은 갈색:</b> 인라인 스타일(green)이 타입 스타일보다 높지만, 타입 스타일에 <code>!important</code>가 붙어 brown이 이깁니다.</li><li><b>첫 단락은 빨간색:</b> 인라인 스타일이 타입 스타일보다 높습니다.</li><li><b>나머지 단락은 파란색:</b> 타입 스타일 두 개의 조건이 같으므로 나중에 쓴 blue가 black을 덮어씁니다.</li></ul></div></div>
+</section>
+
+<style>
+.nest{background:#fff;color:#a83408;border:3px solid #2a0f05;border-radius:12px;padding:14px;font-weight:600}
+.nest div{border:2px dashed #d99b7c;border-radius:10px;padding:12px;margin-top:10px}
+.nest code{color:#5c4a42;font-size:14px;display:block}
+</style>
+<section class="band soft" id="inherit">
+  <h2>상속은 부모의 스타일을 자식이 물려받는 것입니다</h2>
+  <p>다른 태그를 감싸는 쪽이 <b>부모 요소</b>, 안에 든 쪽이 <b>자식 요소</b>입니다. 자식에게 따로 스타일을 정하지 않으면 부모의 스타일이 전달됩니다.</p>
+  <div class="two">
+    <div><div class="cap">CSS</div><pre><span class="s">body</span> {
+  <span class="p">color</span>: <span class="v">#a83408</span>;
+}
+<span class="s">.my</span> {
+  <span class="p">color</span>: <span class="v">blue</span>;
+}</pre>
+    <p style="margin-top:14px"><code>&lt;body&gt;</code>는 화면에 보이는 요소를 모두 감쌉니다. 그래서 글자색이나 글꼴을 <code>body</code>에 한 번만 정하면 문서 전체에 적용됩니다.</p></div>
+    <div><div class="cap">결과</div><div class="nest"><code>&lt;body&gt;</code>글자색을 정한 부모<div><code>&lt;h1&gt;</code>물려받은 제목</div><div><code>&lt;p&gt;</code>물려받은 단락</div><div style="color:blue"><code>&lt;p class="my"&gt;</code>따로 정하면 자기 색</div></div></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div><h3>상속되지 않는 것도 있습니다</h3><p><b>배경색과 배경 이미지</b>는 상속되지 않습니다. 자식 뒤로 부모의 배경이 비쳐서 물려받은 것처럼 보일 뿐입니다.</p></div>
+    <div><h3>자식만 다르게 하려면</h3><p>자식에게 직접 스타일을 정합니다. 직접 정한 스타일은 물려받은 스타일보다 우선합니다.</p></div>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-bottom:36px}th,td{text-align:start;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:3px solid var(--ink)}tbody th{font:400 19px Jua,sans-serif;width:210px}
+@media(max-width:640px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}th,td{display:block;border:0;padding:3px 0}tbody th{width:auto}}
+</style>
+<section class="band" id="sum">
+  <h2>06장을 한눈에 정리합니다</h2>
+  <h3>스타일 시트</h3>
+  <table><thead><tr><th>종류</th><th>설명</th></tr></thead><tbody>
+    <tr><th scope="row">브라우저 기본 스타일</th><td>브라우저가 문서를 표시할 때 기본으로 씁니다.</td></tr>
+    <tr><th scope="row">인라인 스타일</th><td><code>style</code> 속성으로 요소에 직접 지정합니다.</td></tr>
+    <tr><th scope="row">내부 스타일 시트</th><td>문서 앞부분의 <code>&lt;style&gt;</code>에 모아 둡니다.</td></tr>
+    <tr><th scope="row">외부 스타일 시트</th><td><code>.css</code> 파일로 저장하고 <code>&lt;link&gt;</code>로 연결합니다.</td></tr></tbody></table>
+  <h3>CSS 기본 선택자</h3>
+  <table><thead><tr><th>종류</th><th>고르는 대상</th><th>작성 예시</th></tr></thead><tbody>
+    <tr><th scope="row">전체 선택자</th><td>모든 요소</td><td><code>* { margin: 0; }</code></td></tr>
+    <tr><th scope="row">타입 선택자</th><td>그 태그를 쓴 모든 요소</td><td><code>p { font-style: italic; }</code></td></tr>
+    <tr><th scope="row">클래스 선택자</th><td>지정한 부분, 여러 번</td><td><code>.bg { background-color: #ddd; }</code></td></tr>
+    <tr><th scope="row">id 선택자</th><td>지정한 부분, 한 번만</td><td><code>#container { width: 500px; }</code></td></tr>
+    <tr><th scope="row">그룹 선택자</th><td>나열한 요소 모두</td><td><code>h1, h2 { text-align: center; }</code></td></tr></tbody></table>
+  <h3>스타일 우선순위</h3>
+  <p>중요도, 적용 범위, 작성 순서를 <a href="#rank" style="color:inherit;font-weight:600">차례로 따집니다</a>.</p>
+</section>
+
+<style>
+.hot pre+details{margin-top:16px}
+details{border-top:2px solid currentColor;padding:4px 0}#quiz details:last-of-type{border-bottom:2px solid currentColor}
+summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:18px}details p{padding:0 0 8px 20px}
+.task{padding-block:28px;border-top:2px solid var(--line)}
+.gap{display:inline-block;min-width:5em;border-bottom:3px solid var(--sel);color:var(--sel);font-weight:600;text-align:center}
+</style>
+<section class="band soft" id="work">
+  <h2>마무리 문제를 직접 풀어 봅시다</h2>
+  <article class="task"><h3>내부 스타일 시트를 외부로 옮기기</h3>
+    <p>아래 파일의 스타일을 <code>css/mystyle.css</code>로 옮기고 연결하세요. 화면 모습은 옮기기 전과 같아야 합니다.</p>
+    <div class="two"><div><div class="cap">문제 파일 <button data-copy="c2">복사</button></div>
+<pre id="c2">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;배울 내용&lt;/title&gt;
+  &lt;style&gt;
+    <span class="s">h1</span> {
+      <span class="p">padding</span>: <span class="v">10px</span>;
+      <span class="p">background-color</span>: <span class="v">#222</span>;
+      <span class="p">color</span>: <span class="v">#fff</span>;
+    }
+    <span class="s">li</span> {
+      <span class="p">color</span>: <span class="v">blue</span>;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;웹 기술&lt;/h1&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;자바스크립트&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div><h3>힌트</h3><ol style="padding-left:22px"><li><code>&lt;style&gt;</code>과 <code>&lt;/style&gt;</code> <b>사이의 내용만</b> 잘라 냅니다.</li><li>새 문서에 붙여 넣고 <code>css</code> 폴더에 <code>mystyle.css</code>로 저장합니다.</li><li>남은 <code>&lt;style&gt;</code>, <code>&lt;/style&gt;</code> 태그를 지우고 그 자리에 <code>&lt;link&gt;</code>를 넣습니다.</li></ol>
+    <details><summary>해답 보기</summary><pre>&lt;link rel="stylesheet" href="css/mystyle.css"&gt;</pre><p style="padding:12px 0 0"><code>mystyle.css</code>에는 <code>h1 { }</code>과 <code>li { }</code> 규칙만 들어갑니다. <code>&lt;style&gt;</code> 태그가 남아 있으면 안 됩니다.</p></details></div></div>
+  </article>
+  <article class="task"><h3>알맞은 선택자로 빈칸 채우기</h3>
+    <p>결과 화면처럼 보이도록 <span class="gap">가</span>, <span class="gap">나</span>, <span class="gap">다</span>를 채우세요.</p>
+    <div class="two"><pre>&lt;style&gt;
+  <span class="s">#container</span> {
+    <span class="p">width</span>: <span class="v">600px</span>;
+    <span class="p">margin</span>: <span class="v">20px auto</span>;
+  }
+  <span class="gap">가</span> {
+    <span class="p">display</span>: <span class="v">inline-block</span>; <span class="c">/* 글자만큼만 배경 */</span>
+    <span class="p">background-color</span>: <span class="v">#0404aa</span>;
+    <span class="p">color</span>: <span class="v">#fff</span>;
+  }
+  <span class="gap">나</span> {
+    <span class="p">font-weight</span>: <span class="v">bold</span>;
+    <span class="p">color</span>: <span class="v">red</span>;
+  }
+&lt;/style&gt;
+
+&lt;div <span class="gap">다</span>="container"&gt;
+  &lt;h1&gt;제주 귤 축제&lt;/h1&gt;
+  &lt;p&gt;&lt;span class="accent"&gt;갓 딴 귤&lt;/span&gt;을 맛보세요.&lt;/p&gt;
+&lt;/div&gt;</pre>
+    <div><div class="cap">결과</div><div class="out"><h4 style="display:inline-block;background:#0404aa;color:#fff">제주 귤 축제</h4><p><b style="color:red">갓 딴 귤</b>을 맛보세요.</p></div>
+    <details style="margin-top:20px"><summary>해답 보기</summary><ul><li>가: <code>h1</code> (제목에 배경색)</li><li>나: <code>.accent</code> (클래스 앞에는 마침표)</li><li>다: <code>id</code> (CSS에서 <code>#container</code>로 골랐으므로)</li></ul></details></div></div>
+  </article>
+</section>
+
+<section class="band hot" id="quiz">
+  <h2>확인 문제</h2>
+  <p>답을 먼저 떠올린 뒤 문제를 눌러 확인하세요.</p>
+  <details><summary>CSS의 C는 무엇의 줄임말이고 어떤 뜻일까요?</summary><p>캐스케이딩(cascading)입니다. 우선순위에 따라 위에서 아래로 스타일이 적용된다는 뜻입니다.</p></details>
+  <details><summary>타입, id, 클래스, 인라인 스타일을 우선순위가 높은 순서로 놓으면?</summary><p>인라인, id, 클래스, 타입 순서입니다.</p></details>
+  <details><summary>p { color: red; } 다음 줄에 p { color: green; } 을 쓰면 무슨 색일까요?</summary><p>초록색입니다. 조건이 같으면 나중에 쓴 스타일이 이깁니다.</p></details>
+  <details><summary>body에 글꼴을 정하면 왜 문서 전체의 글꼴이 바뀔까요?</summary><p>자식 요소가 부모인 <code>body</code>의 스타일을 상속받기 때문입니다.</p></details>
+  <details><summary>글자색과 배경색 중 상속되지 않는 것은?</summary><p>배경색입니다.</p></details>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const L=[['!important','brown','p','!important'],['인라인 스타일','red'],['id 스타일','purple','#best'],['클래스 스타일','green','.sweet'],['타입 스타일','blue','p']];
+const bs=[...document.querySelectorAll('#stairs button')];
+const draw=()=>{
+  const on=bs.map(b=>b.getAttribute('aria-pressed')==='true'),w=on.indexOf(true);
+  $('rules').textContent=L.map((r,i)=>on[i]&&r[2]?`:where(#demo) ${r[2]}{color:${r[1]} ${r[3]||''}}`:'').join('\n');
+  $('best').style.color=on[1]?'red':'';
+  bs.forEach((b,i)=>b.classList.toggle('win',i===w));
+  $('msg').textContent=w<0?'적용된 스타일: 브라우저 기본 스타일, 검은색':`적용된 스타일: ${L[w][0]}, color: ${L[w][1]}`;
+};
+bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()}));
+draw();
+$('swap').addEventListener('click',()=>{const a=$('o1').textContent;$('o1').textContent=$('o2').textContent;$('o2').textContent=a;$('ores').style.color=a});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=$(b.dataset.copy);
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='복사됨'}
+  catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨, Ctrl+C'}
+  setTimeout(()=>b.textContent='복사',1800);
+}));
+}
+</script>
+</body>
+</html>

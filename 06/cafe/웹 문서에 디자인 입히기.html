@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹 문서에 디자인 입히기</title>
+<meta name="claude:search" content="CSS 입문 개념 정리 페이지. HTML과 CSS의 역할, 스타일을 쓰는 이유, 반응형 웹 디자인, Web Developer 확장 기능 실습 순서를 다룬다. 버튼으로 회원 가입 양식의 CSS를 켜고 끄며 차이를 보고 확인 문제를 풀 수 있는 주황색 수업용 노트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0f0a);--ink:light-dark(#2a0f05,#ffeee5);--soft:light-dark(#ffe6d8,#351a10);--hot:light-dark(#f46a2e,#a83408);--hotink:light-dark(#2a0f05,#fff);--line:light-dark(#e9b79d,#6b3a26);--code:light-dark(#fff,#140906);--sel:light-dark(#a3134f,#ff9dc0);--prop:light-dark(#b03a00,#ffb088);--val:light-dark(#17632f,#8fdca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.08}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:23px}
+p{margin:0 0 1em;max-width:42em}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1160px)/2),5vw)}
+.soft{background:var(--soft)}.hot{background:var(--hot);color:var(--hotink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+code,pre{font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace}
+pre{margin:0;padding:18px;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:15px;line-height:1.75}
+p code,li code,td code,dd code{font-size:.92em;font-weight:600;overflow-wrap:anywhere}
+.s{color:var(--sel);font-weight:600}.p{color:var(--prop);font-weight:600}.v{color:var(--val);font-weight:600}.c{opacity:.72}
+mark{background:var(--hot);color:var(--hotink);border-radius:4px;padding:2px 4px}
+button{font:600 16px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:22px;background:transparent;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px;font-weight:600}
+.cap button{font-size:14px;padding:4px 14px;border-width:1px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.view{color-scheme:light;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 10px 0 #0003}
+.view .bar{background:#2a0f05;color:#fff;padding:8px 16px;font-size:14px}
+.stage{padding:18px;min-height:404px;font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:auto}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font-size:18px;padding:8px 24px}
+.pick button[aria-pressed=true]{background:#2a0f05;color:#fff;border-color:#2a0f05}
+.off,.off *{all:revert}
+.on h4{font:400 26px Jua,sans-serif;margin:0 0 14px;text-align:center;color:#a83408}
+.on fieldset{border:1px solid #e9b79d;border-radius:10px;padding:14px;margin:0 0 14px}
+.on legend{font-weight:600;padding:0 8px}
+.on ul{list-style:none;margin:0;padding:0}
+.on li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+.on li input,.on li select,.on li textarea{width:100%;height:38px;border:1px solid #d99b7c;border-radius:6px;padding:6px 10px;font:inherit;background:#fff}
+.on li textarea{height:56px;resize:none}
+.on .go{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.on .go button{border:0;border-radius:8px;background:#f46a2e;color:#2a0f05}.on .go button+button{background:#ffe6d8}
+</style>
+<header class="band hot hero">
+  <div>
+    <h1>웹 문서에 디자인 입히기</h1>
+    <p>HTML은 내용으로 뼈대를 세우고, CSS는 그 위에 디자인이라는 옷을 입힙니다. 둘을 나누어 두면 <b>내용은 그대로 두고 모습만</b> 바꿀 수 있습니다.</p>
+    <p>CSS를 켜고 꺼 보세요. HTML은 한 글자도 바뀌지 않습니다.</p>
+    <div class="pick"><button id="css-on" aria-pressed="true">CSS 켜기</button><button id="css-off" aria-pressed="false">CSS 끄기</button></div>
+  </div>
+  <div class="view">
+    <div class="bar" id="state" aria-live="polite">HTML + CSS</div>
+    <div class="stage"><div id="form" class="on" inert>
+      <h4>회원 가입</h4>
+      <fieldset><legend>사용자 정보</legend><ul>
+        <li><label>아이디</label> <input type="text" placeholder="4자~10자"></li>
+        <li><label>이메일</label> <input type="text"></li>
+        <li><label>가입 경로</label> <select><option>블로그</option></select></li>
+        <li><label>메모</label> <textarea rows="2" placeholder="남길 말씀"></textarea></li>
+      </ul></fieldset>
+      <div class="go"><button type="button">가입하기</button> <button type="button">취소</button></div>
+    </div></div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:#2a0f05;color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(8px,calc((100vw - 1190px)/2))}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline}
+</style>
+<nav aria-label="목차"><a href="#role">HTML과 CSS</a><a href="#style">스타일이란</a><a href="#why">쓰는 이유</a><a href="#lab">실습</a><a href="#map">배울 순서</a><a href="#quiz">확인 문제</a></nav>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-bottom:24px}
+.duo div{padding:26px;border-radius:14px;background:var(--soft)}.duo div+div{background:var(--hot);color:var(--hotink)}
+.duo h3{font-size:34px;margin-bottom:.2em}.duo p{margin:0}.duo p+p{margin-top:10px}
+</style>
+<section class="band" id="role">
+  <h2>HTML은 내용을, CSS는 디자인을 맡습니다</h2>
+  <div class="duo">
+    <div><h3>HTML</h3><p><b>뼈대를 만듭니다.</b></p><p>텍스트, 이미지, 표 같은 요소를 웹 문서에 넣습니다.</p></div>
+    <div><h3>CSS</h3><p><b>옷을 입힙니다.</b></p><p>텍스트와 이미지, 배경의 크기와 배치 등을 정해 겉모습을 꾸밉니다.</p></div>
+  </div>
+  <p>CSS는 cascading style sheets의 줄임말입니다. 내용은 HTML로, 디자인은 CSS로 나눈다는 생각이 <b>웹 표준</b>의 출발점입니다.</p>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:20px;margin:8px 0 0;padding:0;list-style:none}
+.ex li{display:flex;flex-direction:column}.ex b{font:400 21px Jua,sans-serif;margin-bottom:6px}
+.ex div{flex:1;background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:16px;min-height:120px;font-size:16px;line-height:1.4}
+.ex table{border-collapse:collapse;width:100%}.ex td{border:2px dotted #a83408;padding:6px;text-align:center}
+</style>
+<section class="band soft" id="style">
+  <h2>스타일은 문서의 겉모습을 정하는 모든 것입니다</h2>
+  <p>웹에서는 미리 약속된 스타일 속성을 적어서 디자인합니다. 다음은 모두 스타일이 하는 일입니다.</p>
+  <ul class="ex">
+    <li><b>글꼴과 색상</b><div><span style="font:400 24px Jua,sans-serif;color:#c93c0c">레드향</span><br>한 상자 담았어요</div></li>
+    <li><b>정렬</b><div style="text-align:center">가운데로<br>모은 글</div></li>
+    <li><b>줄 간격</b><div style="line-height:2.3">줄 사이를 넓혀<br>읽기 편하게</div></li>
+    <li><b>표 테두리</b><div><table><tr><td>크기</td><td>값</td></tr><tr><td>대</td><td>10</td></tr></table></div></li>
+    <li><b>요소 배치</b><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span style="flex:1;background:#ffd9c4;padding:22px 0;text-align:center">왼쪽</span><span style="flex:1;background:#f46a2e;padding:22px 0;text-align:center">오른쪽</span></div></li>
+  </ul>
+</section>
+
+<style>
+.why{padding-block:28px;border-top:2px solid var(--line)}
+.dev{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.dev figure{margin:0}.dev figcaption{margin-top:8px;font-weight:600}
+.pc{flex:3 1 300px}.ph{flex:0 0 170px}
+.scr{background:#fff;color:#111;border:8px solid #2a0f05;border-radius:12px;overflow:hidden;font-size:14px;line-height:1.4}
+.scr header{background:#f46a2e;color:#2a0f05;padding:8px 12px;font:400 18px Jua,sans-serif}
+.scr main{display:grid;gap:8px;padding:10px;text-align:center}.scr main span{background:#ffd9c4;padding:14px 4px;border-radius:6px}
+.pc main{grid-template-columns:repeat(3,minmax(0,1fr))}.pc main span{padding-block:44px}
+</style>
+<section class="band" id="why">
+  <h2>스타일을 따로 쓰는 이유는 두 가지입니다</h2>
+  <article class="why"><h3>내용과 상관없이 디자인만 바꿀 수 있습니다</h3>
+    <div class="two">
+      <p><b>내용을 고칠 때:</b> 글을 바꿔도 디자인은 영향을 받지 않습니다.</p>
+      <p><b>디자인을 고칠 때:</b> 내용은 건드리지 않고 스타일 시트만 바꿔 전혀 다른 느낌의 문서로 만들 수 있습니다.</p>
+    </div>
+    <p>맨 위 회원 가입 양식이 그 예입니다. CSS를 끄면 태그만으로 만든 양식이, 켜면 정돈된 양식이 나옵니다.</p>
+  </article>
+  <article class="why"><h3>기기에 맞게 모습이 바뀌는 문서를 만들 수 있습니다</h3>
+    <p>예전에는 PC 화면을 기준으로 문서를 만들어서, 인쇄용이나 모바일용은 따로 만들어야 했습니다. CSS를 쓰면 HTML은 그대로 두고 기기에 맞게 스타일만 바꾸면 됩니다.</p>
+    <div class="dev" role="img" aria-label="같은 문서가 PC에서는 세 칸이 가로로, 모바일에서는 세로로 놓인 모습">
+      <figure class="pc"><div class="scr"><header>귤 가게</header><main><span>레드향</span><span>한라봉</span><span>천혜향</span></main></div><figcaption>PC: 가로로 세 칸</figcaption></figure>
+      <figure class="ph"><div class="scr"><header>귤 가게</header><main><span>레드향</span><span>한라봉</span><span>천혜향</span></main></div><figcaption>모바일: 세로로 한 칸</figcaption></figure>
+    </div>
+    <p style="margin-top:20px"><b>반응형 웹 디자인</b>은 이렇게 웹 브라우저의 크기에 따라 화면 레이아웃을 자동으로 바꾸는 방법입니다. 문서를 두 개 만드는 것이 아니라, 문서 하나가 양쪽에서 작동합니다.</p>
+  </article>
+</section>
+
+<style>
+.steps{padding:0;margin:0 0 24px;list-style:none;counter-reset:n}
+.steps>li{counter-increment:n;position:relative;padding:24px 0 24px 64px;border-top:2px solid var(--line)}
+.steps>li::before{content:counter(n);position:absolute;left:0;top:20px;width:44px;height:44px;border-radius:50%;background:var(--hot);color:var(--hotink);font:400 24px/44px Jua,sans-serif;text-align:center}
+.steps ol{margin:0;padding-left:22px}.steps a{color:inherit;font-weight:600}
+</style>
+<section class="band soft" id="lab">
+  <h2>실습: 웹 사이트의 옷을 벗겨 봅시다</h2>
+  <p>크롬 확장 기능 Web Developer를 쓰면 실제 사이트의 스타일을 끄고 HTML만 남은 모습을 볼 수 있습니다.</p>
+  <ol class="steps">
+    <li><h3>확장 기능 설치하기</h3><ol><li><a href="https://chromewebstore.google.com/detail/web-developer/bfbameneiokkgbdmiekhjnmfkcnldhhm">크롬 웹 스토어의 Web Developer</a>를 열거나, 스토어에서 ‘web developer’를 검색합니다.</li><li>[Chrome에 추가]를 누릅니다.</li><li>확인 창에서 [확장 프로그램 추가]를 누릅니다.</li></ol></li>
+    <li><h3>스타일 끄기</h3><ol><li>자주 가는 웹 사이트에 접속합니다.</li><li>주소 표시줄 오른쪽의 톱니바퀴 모양 아이콘을 누릅니다.</li><li>[CSS] 탭에서 [Disable All Styles]를 선택합니다.</li></ol></li>
+    <li><h3>HTML만 남은 모습 확인하기</h3><p style="margin:0">텍스트, 이미지, 링크, 목록, 폼이 위에서 아래로 나열됩니다. 스타일을 적용하기 전, HTML 태그만으로 이루어진 모습입니다.</p></li>
+  </ol>
+  <div class="two">
+    <div><h3>되돌리려면</h3><p>[CSS] 탭에서 [Disable All Styles]를 한 번 더 선택합니다.</p></div>
+    <div><h3>스타일 소스를 보려면</h3><p>[CSS] 탭에서 [View CSS]를 선택합니다. 지금은 뜻을 몰라도 괜찮습니다.</p></div>
+  </div>
+  <h3>보충: 교재와 달라진 점</h3>
+  <ul>
+    <li>아이콘이 안 보이면 주소 표시줄 옆 퍼즐 모양(확장 프로그램) 버튼을 눌러 찾습니다.</li>
+    <li>교재에는 크롬과 파이어폭스만 나오지만, 제작자 안내에 따르면 지금은 엣지와 오페라에서도 쓸 수 있습니다.</li>
+    <li>설치할 때 모든 사이트의 데이터에 접근하는 권한을 요청합니다. 실습이 끝나면 꺼 두거나 삭제해도 됩니다.</li>
+  </ul>
+</section>
+
+<style>
+.map{list-style:none;margin:0;padding:0}
+.map li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.map b{font:400 24px Jua,sans-serif;color:var(--prop)}
+.map .now{background:var(--hot);color:var(--hotink);border-radius:10px;padding:12px;margin-inline:-12px;border:0}.map .now b{color:inherit}
+</style>
+<section class="band" id="map">
+  <h2>지금은 CSS 여정의 첫걸음입니다</h2>
+  <div class="two" style="gap:48px">
+    <div><h3>CSS 다루기 전체 (셋째마당)</h3><ul class="map">
+      <li class="now"><b>06</b><span>CSS의 기본</span></li>
+      <li><b>07</b><span>텍스트를 표현하는 다양한 스타일</span></li>
+      <li><b>08</b><span>레이아웃을 구성하는 CSS 박스 모델</span></li>
+      <li><b>09</b><span>이미지와 그러데이션 효과로 배경 꾸미기</span></li>
+      <li><b>10</b><span>CSS 고급 선택자</span></li>
+      <li><b>11</b><span>트랜지션과 애니메이션</span></li>
+      <li><b>12</b><span>반응형 웹과 미디어 쿼리</span></li></ul></div>
+    <div><h3>06장 안에서</h3><ul class="map">
+      <li class="now"><b>06-1</b><span>웹 문서에 디자인 입히기</span></li>
+      <li><b>06-2</b><span>스타일과 스타일 시트</span></li>
+      <li><b>06-3</b><span>CSS 기본 선택자 알아보기</span></li>
+      <li><b>06-4</b><span>캐스케이딩 스타일 시트 알아보기</span></li></ul></div>
+  </div>
+</section>
+
+<style>
+details{border-top:2px solid currentColor;padding:4px 0}details:last-of-type{border-bottom:2px solid currentColor}
+summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:18px}details p{padding:0 0 8px 20px}
+</style>
+<section class="band hot" id="quiz">
+  <h2>확인 문제</h2>
+  <p>답을 먼저 떠올린 뒤 문제를 눌러 확인하세요.</p>
+  <details><summary>HTML과 CSS는 각각 무엇을 맡을까요?</summary><p>HTML은 문서의 내용(뼈대), CSS는 디자인(겉모습)을 맡습니다.</p></details>
+  <details><summary>웹 문서에서 ‘스타일’이란 무엇일까요?</summary><p>글꼴, 색상, 정렬, 요소의 배치처럼 문서의 겉모습을 정하는 것입니다.</p></details>
+  <details><summary>내용과 디자인을 나누면 무엇이 좋을까요?</summary><p>한쪽을 고쳐도 다른 쪽에 영향을 주지 않습니다. 디자인만 바꿔 전혀 다른 느낌으로 만들 수도 있습니다.</p></details>
+  <details><summary>브라우저 크기에 따라 레이아웃이 자동으로 바뀌게 만드는 방법은?</summary><p>반응형 웹 디자인입니다.</p></details>
+  <details><summary>Web Developer에서 모든 스타일을 끄는 메뉴는?</summary><p>[CSS] 탭의 [Disable All Styles]입니다. 한 번 더 선택하면 스타일이 돌아옵니다.</p></details>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const set=on=>{$('form').className=on?'on':'off';$('css-on').setAttribute('aria-pressed',on);$('css-off').setAttribute('aria-pressed',!on);$('state').textContent=on?'HTML + CSS':'HTML만'};
+$('css-on').addEventListener('click',()=>set(true));$('css-off').addEventListener('click',()=>set(false));
+}
+</script>
+</body>
+</html>
