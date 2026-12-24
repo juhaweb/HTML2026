@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +9,7 @@
     /* -----------------------
       h1 선택자: 모든 h1 제목에 적용
     ------------------------*/
-    h1{
-      font-size: 60px;  
-      /* font-size → 글자 크기 지정
-        값 60px → 글자 높이를 60픽셀로 설정 */
-    }
+    h1{font-size: 60px; font-weight:800; padding-left:20px;}
 
     /* -----------------------
       .shadow1 클래스 선택자: 빨간 글자 + 그림자
@@ -23,7 +19,7 @@
       /* color → 글자 색상
         값 red → 빨간색 글자 */
 
-      text-shadow: 1px 1px black;  
+      text-shadow: 4px 4px black;  
       /* text-shadow → 글자 그림자 속성
         값 의미 순서:
           1px → 그림자의 가로 이동 거리 (오른쪽으로 1px)
@@ -36,7 +32,7 @@
       .shadow2 클래스 선택자: 그림자만 적용
     ------------------------*/
     .shadow2{
-      text-shadow: 5px 5px 3px #ffa500;  
+      text-shadow: 4px 4px 10px #ffa500;  
       /* text-shadow → 글자 그림자
         값 의미 순서:
           5px → 그림자 가로 이동 (오른쪽 5px)
@@ -54,10 +50,10 @@
       /* color → 글자 색상
         값 #fff → 흰색 */
 
-      text-shadow: 7px -7px 20px #000;  
+      text-shadow: -7px -7px 20px #000;  
       /* text-shadow → 글자 그림자
         값 의미:
-          7px → 그림자 오른쪽 7px 이동
+          -7px → 그림자 오른쪽 7px 이동
           -7px → 그림자 위로 7px 이동(음수값은 위쪽 이동)
           20px → 그림자 흐림 정도(blur radius)
           #000 → 검정 그림자
@@ -71,7 +67,7 @@
 </head>
 <body>
   <h1 class="shadow1">HTML</h1>
-  <h1 class="shadow2">CSS</h1>
+  <!-- <1h1 class="shadow2">CSS</h1>--> 
   <h1 class="shadow3">자바스크립트</h1>
 </body>
 </html>
