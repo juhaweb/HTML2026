@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS 기본 선택자</title>
+<meta name="claude:search" content="CSS 입문 개념 정리 페이지. 전체·타입·클래스·id·그룹 선택자의 쓰는 법과 차이를 표, 코드, 결과로 비교한다. 선택자 버튼을 누르면 골라지는 요소가 표시되고 예제 코드를 복사하거나 확인 문제를 풀 수 있는 주황색 수업용 노트, 치트 시트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0f0a);--ink:light-dark(#2a0f05,#ffeee5);--soft:light-dark(#ffe6d8,#351a10);--hot:light-dark(#f46a2e,#a83408);--hotink:light-dark(#2a0f05,#fff);--line:light-dark(#e9b79d,#6b3a26);--code:light-dark(#fff,#140906);--sel:light-dark(#a3134f,#ff9dc0);--prop:light-dark(#b03a00,#ffb088);--val:light-dark(#17632f,#8fdca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.08}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:23px}
+p{margin:0 0 1em;max-width:42em}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1160px)/2),5vw)}
+.soft{background:var(--soft)}.hot{background:var(--hot);color:var(--hotink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+code,pre{font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace}
+pre{margin:0;padding:18px;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:15px;line-height:1.75}
+p code,li code,td code,dd code{font-size:.92em;font-weight:600;overflow-wrap:anywhere}
+.s{color:var(--sel);font-weight:600}.p{color:var(--prop);font-weight:600}.v{color:var(--val);font-weight:600}.c{opacity:.72}
+mark{background:var(--hot);color:var(--hotink);border-radius:4px;padding:2px 4px}
+button{font:600 16px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:22px;background:transparent;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px;font-weight:600}
+.cap button{font-size:14px;padding:4px 14px;border-width:1px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.view{color-scheme:light;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 10px 0 #0003}
+.view .bar{background:#2a0f05;color:#fff;padding:8px 16px;font-size:15px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font:600 17px "IBM Plex Mono",monospace}
+.pick button[aria-pressed=true]{background:#2a0f05;color:#fff;border-color:#2a0f05}
+#stage{padding:14px}
+#stage *{margin:0;border:3px dashed #d9b8a6;border-radius:12px;padding:10px;max-width:none;transition:background .2s,border-color .2s}
+#stage *::before{content:attr(data-t);display:block;font:600 13px/1.4 "IBM Plex Mono",monospace;color:#7a3a1c;overflow-wrap:anywhere}
+#stage div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stage div::before,#stage h3{grid-column:1/-1}
+#stage h3{font:400 24px Jua,sans-serif}
+#stage p{font-weight:600;padding-right:58px;min-height:78px;background:no-repeat right 8px center/46px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cellipse cx='25' cy='30' rx='21' ry='17' fill='%23f2561d'/%3E%3Cpath d='M46 28c1 11-9 19-21 19-8 0-15-3-19-9 16 5 35 2 40-10z' fill='%23c93c0c'/%3E%3Cpath d='M25 14c4-10 13-12 20-8-4 8-12 11-20 8z' fill='%232f8a47'/%3E%3C/svg%3E")}
+@media(max-width:480px){#stage div{grid-template-columns:1fr}}
+#stage .hit{border-style:solid;border-color:#a3134f;background-color:#ffd3e3}
+</style>
+<header class="band hot hero">
+  <div>
+    <h1>CSS 기본 선택자</h1>
+    <p>선택자는 스타일을 <b>어디에</b> 적용할지 알려 줍니다. 자주 쓰는 다섯 가지면 문서 전체부터 딱 한 곳까지 원하는 만큼 고를 수 있습니다.</p>
+    <p>선택자를 눌러 어떤 요소가 골라지는지 보세요.</p>
+    <div class="pick" id="pick"><button aria-pressed="false">*</button><button aria-pressed="false">p</button><button aria-pressed="true">.sweet</button><button aria-pressed="false">#best</button><button aria-pressed="false">h1, #best</button></div>
+  </div>
+  <div class="view">
+    <div class="bar" id="msg" aria-live="polite">클래스 선택자 .sweet: 요소 2개 선택</div>
+    <div id="stage"><div data-t="&lt;div&gt;" data-n="div"><h3 data-t="&lt;h1&gt;" data-n="h1">귤 가게</h3><p data-t="&lt;p class=&quot;sweet&quot;&gt;" class="sweet hit">레드향</p><p data-t="&lt;p&gt;">감귤</p><p data-t="&lt;p class=&quot;sweet&quot;&gt;" class="sweet hit">천혜향</p><p data-t="&lt;p id=&quot;best&quot;&gt;" id="best">한라봉</p></div></div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:#2a0f05;color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(8px,calc((100vw - 1190px)/2))}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:3px solid var(--ink)}tbody th{font:400 20px Jua,sans-serif}
+@media(max-width:640px){thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}th,td{display:block;border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600}}
+</style>
+<nav aria-label="목차"><a href="#sum">한눈에 보기</a><a href="#all">전체</a><a href="#type">타입</a><a href="#class">클래스</a><a href="#id">id</a><a href="#group">그룹</a><a href="#quiz">확인 문제</a></nav>
+
+<section class="band" id="sum">
+  <h2>선택자 앞의 기호가 고르는 방법을 알려 줍니다</h2>
+  <table><thead><tr><th>선택자</th><th>쓰는 법</th><th>고르는 대상</th><th>주로 쓰는 때</th></tr></thead><tbody>
+    <tr><th scope="row">전체 선택자</th><td data-l="쓰는 법"><code>* { }</code></td><td data-l="고르는 대상">문서의 모든 요소</td><td data-l="주로 쓰는 때">브라우저 기본 스타일을 초기화할 때</td></tr>
+    <tr><th scope="row">타입 선택자</th><td data-l="쓰는 법"><code>p { }</code></td><td data-l="고르는 대상">그 태그를 쓴 모든 요소</td><td data-l="주로 쓰는 때">같은 태그를 한꺼번에 꾸밀 때</td></tr>
+    <tr><th scope="row">클래스 선택자</th><td data-l="쓰는 법"><code>.이름 { }</code></td><td data-l="고르는 대상"><code>class="이름"</code>인 요소, 여러 개 가능</td><td data-l="주로 쓰는 때">일부 요소만 골라 꾸밀 때</td></tr>
+    <tr><th scope="row">id 선택자</th><td data-l="쓰는 법"><code>#이름 { }</code></td><td data-l="고르는 대상"><code>id="이름"</code>인 요소, 문서에 하나</td><td data-l="주로 쓰는 때">레이아웃을 잡거나 자바스크립트로 요소를 구별할 때</td></tr>
+    <tr><th scope="row">그룹 선택자</th><td data-l="쓰는 법"><code>h1, p { }</code></td><td data-l="고르는 대상">쉼표로 나열한 선택자 모두</td><td data-l="주로 쓰는 때">같은 규칙을 여러 선택자에 쓸 때</td></tr>
+  </tbody></table>
+</section>
+
+<style>
+.out{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.5}
+.out h4{font-size:28px;margin:0 0 14px}.out p{margin:0 0 10px;font-size:16px}
+.accent{border:1px solid #000;padding:5px}.bg{background:#ddd}
+.form{font-size:20px;margin-bottom:24px}
+.win{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.win i{display:block;height:26px;background:#2a0f05}
+.win div{height:110px}.win svg{display:block;width:170px;height:96px;background:#ffb48f}
+.note{margin-top:36px;padding-top:24px;border-top:2px solid var(--line)}
+</style>
+<section class="band soft" id="all">
+  <h2>전체 선택자 *는 모든 요소를 고릅니다</h2>
+  <pre class="form"><span class="s">*</span> { <span class="p">속성</span>: <span class="v">값</span>; }</pre>
+  <p>브라우저는 내용이 창에 바짝 붙지 않도록 기본 여백을 둡니다. 이 여백이 디자인에 방해될 때 전체 선택자로 한꺼번에 0으로 만듭니다. 요소 바깥쪽 여백이 <b>마진</b>(margin), 안쪽 여백이 <b>패딩</b>(padding)이며 08장에서 자세히 배웁니다.</p>
+  <div class="two">
+    <div><div class="cap">기본 상태: 왼쪽과 위에 여백</div><div class="win"><i></i><div style="padding:12px"><svg viewBox="0 0 170 96" role="img" aria-label="여백이 있는 이미지"><use href="#fr"/></svg></div></div></div>
+    <div><div class="cap">* { margin: 0; } 적용 후</div><div class="win"><i></i><div><svg viewBox="0 0 170 96" role="img" aria-label="창에 딱 붙은 이미지"><g id="fr"><ellipse cx="85" cy="56" rx="42" ry="32" fill="#f2561d"/><path d="M127 52c2 22-19 36-42 36-16 0-29-6-37-16 32 9 70 1 79-20z" fill="#c93c0c"/><path d="M85 25c8-18 26-20 38-12-8 14-22 19-38 12z" fill="#2f8a47"/></g></svg></div></div></div>
+  </div>
+  <div class="note"><h3>태그와 요소는 다릅니다</h3>
+    <pre style="margin-bottom:14px">&lt;p&gt;텍스트 단락&lt;/p&gt;</pre>
+    <div class="two"><p><b>태그</b>는 <code>&lt;p&gt;</code>와 <code>&lt;/p&gt;</code> 표시 자체입니다.</p><p><b>요소</b>는 태그와 그 안의 내용을 합친 전체입니다. 그래서 ‘p 태그에 적용한 스타일’보다 <b>‘p 요소에 적용한 스타일’</b>이 정확한 표현입니다.</p></div>
+  </div>
+</section>
+
+<section class="band" id="type">
+  <h2>타입 선택자는 같은 태그를 모두 고릅니다</h2>
+  <pre class="form"><span class="s">태그명</span> { 스타일 규칙 }</pre>
+  <p>규칙은 한 번만 썼지만 <code>&lt;p&gt;</code>를 쓴 요소 세 개가 모두 이탤릭체로 바뀝니다. 제목은 <code>p</code> 요소가 아니라서 그대로입니다.</p>
+  <div class="two"><div><div class="cap">HTML 파일 <button data-copy="c1">복사</button></div>
+<pre id="c1">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;상품 소개 페이지&lt;/title&gt;
+  &lt;style&gt;
+    <mark>p</mark> {
+      <span class="p">font-style</span>: <span class="v">italic</span>; <span class="c">/* 이탤릭체 */</span>
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;레드향&lt;/h1&gt;
+  &lt;p&gt;껍질이 붉어 붙은 이름입니다.&lt;/p&gt;
+  &lt;p&gt;한라봉과 귤을 교배했습니다.&lt;/p&gt;
+  &lt;p&gt;일반 귤보다 큽니다.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <div><div class="cap">결과: 모든 단락이 이탤릭체</div><div class="out"><h4>레드향</h4><div style="font-style:italic"><p>껍질이 붉어 붙은 이름입니다.</p><p>한라봉과 귤을 교배했습니다.</p><p>일반 귤보다 큽니다.</p></div></div>
+  <h3 style="margin-top:28px">이름이 여러 개입니다</h3><p>태그 이름을 쓰므로 ‘태그 선택자’, 대상이 요소이므로 ‘요소 선택자’라고도 합니다. W3C 공식 문서의 이름은 타입 선택자(type selector)입니다.</p></div></div>
+</section>
+
+<section class="band soft" id="class">
+  <h2>클래스 선택자는 원하는 곳만 골라 여러 번 씁니다</h2>
+  <pre class="form"><span class="s">.클래스명</span> { 스타일 규칙 }</pre>
+  <p>같은 태그 중 일부만 다르게 꾸미고 싶을 때 씁니다. 두 단계로 사용합니다.</p>
+  <div class="two" style="margin-bottom:16px">
+    <div><h3>CSS에서 만들기</h3><p>이름 앞에 <b>마침표(.)</b>를 붙입니다. 이름은 기억하기 쉽게 직접 정합니다.</p></div>
+    <div><h3>HTML에서 붙이기</h3><p>태그 안에 <code>class="클래스명"</code>을 적습니다. 이때는 마침표를 쓰지 않습니다.</p></div>
+  </div>
+  <div class="two"><div><div class="cap">HTML 파일 <button data-copy="c2">복사</button></div>
+<pre id="c2">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;상품 소개 페이지&lt;/title&gt;
+  &lt;style&gt;
+    <mark>.accent</mark> {
+      <span class="p">border</span>: <span class="v">1px solid #000</span>; <span class="c">/* 테두리 */</span>
+      <span class="p">padding</span>: <span class="v">5px</span>;           <span class="c">/* 안쪽 여백 */</span>
+    }
+    <mark>.bg</mark> {
+      <span class="p">background-color</span>: <span class="v">#ddd</span>; <span class="c">/* 배경색 */</span>
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 <mark>class="accent bg"</mark>&gt;레드향&lt;/h1&gt;
+  &lt;p&gt;붉은 귤, &lt;span <mark>class="accent"</mark>&gt;레드향&lt;/span&gt;입니다.&lt;/p&gt;
+  &lt;p&gt;한라봉과 귤을 교배했습니다.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <div><div class="cap">결과</div><div class="out"><h4 class="accent bg">레드향</h4><p>붉은 귤, <span class="accent">레드향</span>입니다.</p><p>한라봉과 귤을 교배했습니다.</p></div>
+  <ul style="margin-top:20px"><li>제목은 <code>accent</code>와 <code>bg</code>를 함께 써서 테두리와 배경이 모두 생깁니다. 클래스를 두 개 이상 쓸 때는 <b>공백</b>으로 구분합니다.</li><li>본문의 ‘레드향’은 <code>accent</code>만 써서 테두리만 생깁니다. 글자 일부만 고를 때는 <code>&lt;span&gt;</code>으로 감쌉니다.</li></ul></div></div>
+</section>
+
+<section class="band" id="id">
+  <h2>id 선택자는 문서에서 단 하나만 고릅니다</h2>
+  <pre class="form"><span class="s">#아이디명</span> { 스타일 규칙 }</pre>
+  <p>CSS에서는 이름 앞에 <b>#</b>을 붙이고, HTML에서는 <code>id="아이디명"</code>으로 적용합니다. 아래는 내용 전체를 <code>&lt;div&gt;</code>로 묶어 화면 중앙에 놓는 예입니다.</p>
+  <div class="two"><div><div class="cap">HTML 파일 <button data-copy="c3">복사</button></div>
+<pre id="c3">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;상품 소개 페이지&lt;/title&gt;
+  &lt;style&gt;
+    <mark>#container</mark> {
+      <span class="p">width</span>: <span class="v">500px</span>;         <span class="c">/* 너비 */</span>
+      <span class="p">margin</span>: <span class="v">10px auto</span>;    <span class="c">/* 중앙 배치 */</span>
+      <span class="p">padding</span>: <span class="v">10px</span>;        <span class="c">/* 안쪽 여백 */</span>
+      <span class="p">border</span>: <span class="v">1px solid #000</span>; <span class="c">/* 테두리 */</span>
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div <mark>id="container"</mark>&gt;
+    &lt;h1&gt;레드향&lt;/h1&gt;
+    &lt;p&gt;껍질이 붉어 붙은 이름입니다.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <div><div class="cap">결과 (너비를 줄여 표시)</div><div class="out"><div style="width:76%;margin:10px auto;padding:10px;border:1px solid #000"><h4>레드향</h4><p>껍질이 붉어 붙은 이름입니다.</p></div></div>
+  <h3 style="margin-top:28px">클래스와 가장 큰 차이</h3><p>클래스는 한 문서에서 <b>여러 번</b>, id는 <b>한 번만</b> 씁니다. 여러 곳에 쓸 스타일이라면 클래스를 고르세요.</p>
+  <p><b>보충(교재 밖 내용):</b> 같은 id를 두 번 써도 브라우저는 보통 둘 다 꾸며 줍니다. 그래도 HTML 규칙에 어긋나고 자바스크립트에서 엉뚱한 요소가 선택될 수 있으니 쓰지 않습니다.</p></div></div>
+</section>
+
+<section class="band soft" id="group">
+  <h2>그룹 선택자는 쉼표로 묶어 한 번만 씁니다</h2>
+  <pre class="form"><span class="s">선택자1</span>, <span class="s">선택자2</span> { 스타일 규칙 }</pre>
+  <p>여러 선택자의 스타일 규칙이 같다면 쉼표로 나열해 한꺼번에 정의합니다. 결과는 같고 소스는 짧아집니다.</p>
+  <div class="two">
+    <div><div class="cap">따로 쓰면 6줄</div><pre><span class="s">h1</span> {
+  <span class="p">text-align</span>: <span class="v">center</span>;
+}
+<span class="s">p</span> {
+  <span class="p">text-align</span>: <span class="v">center</span>;
+}</pre></div>
+    <div><div class="cap">묶으면 3줄</div><pre><mark>h1, p</mark> {
+  <span class="p">text-align</span>: <span class="v">center</span>;
+}</pre>
+    <div class="cap" style="margin-top:20px">결과: 둘 다 같음</div><div class="out" style="text-align:center"><h4>레드향</h4><p>껍질이 붉어 붙은 이름입니다.</p></div></div>
+  </div>
+</section>
+
+<style>
+details{border-top:2px solid currentColor;padding:4px 0}details:last-of-type{border-bottom:2px solid currentColor}
+summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:18px}details p{padding:0 0 8px 20px}
+</style>
+<section class="band hot" id="quiz">
+  <h2>확인 문제</h2>
+  <p>답을 먼저 떠올린 뒤 문제를 눌러 확인하세요.</p>
+  <details><summary>문서의 모든 요소에서 마진을 없애려면?</summary><p><code>* { margin: 0; }</code> 전체 선택자를 씁니다.</p></details>
+  <details><summary>&lt;p&gt;안녕&lt;/p&gt; 에서 p 요소는 어디부터 어디까지일까요?</summary><p>태그와 내용을 합친 <code>&lt;p&gt;안녕&lt;/p&gt;</code> 전체입니다.</p></details>
+  <details><summary>CSS에 .accent를 만들었습니다. HTML에는 어떻게 적을까요?</summary><p><code>class="accent"</code>입니다. HTML에서는 마침표를 쓰지 않습니다.</p></details>
+  <details><summary>한 요소에 accent와 bg 클래스를 함께 적용하려면?</summary><p><code>class="accent bg"</code>처럼 공백으로 구분합니다.</p></details>
+  <details><summary>같은 스타일을 문서의 다섯 곳에 쓰려면 클래스와 id 중 무엇이 맞을까요?</summary><p>클래스입니다. id는 한 문서에서 한 번만 씁니다.</p></details>
+  <details><summary>h1과 p를 한 번에 가운데 정렬하는 규칙은?</summary><p><code>h1, p { text-align: center; }</code> 그룹 선택자를 씁니다.</p></details>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const name={'*':'전체 선택자','p':'타입 선택자','.sweet':'클래스 선택자','#best':'id 선택자','h1, #best':'그룹 선택자'};
+$('pick').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const sel=b.textContent,q=sel.replace('h1','[data-n=h1]');let n=0;
+  $('stage').querySelectorAll('*').forEach(x=>{const h=x.matches(q);x.classList.toggle('hit',h);n+=h});
+  $('msg').textContent=`${name[sel]} ${sel}: 요소 ${n}개 선택`;
+});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=$(b.dataset.copy);
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='복사됨'}
+  catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨, Ctrl+C'}
+  setTimeout(()=>b.textContent='복사',1800);
+}));
+}
+</script>
+</body>
+</html>

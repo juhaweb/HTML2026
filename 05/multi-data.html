@@ -11,24 +11,32 @@
 </head>
 <body>
   <h1>여러 데이터 나열하기</h1>
-  <form action="">  
-
-
+  <form action="index.jsp">  
+  
     <!-- 예제. 드롭다운 목록 만들기 -->
- 
     <label for="prod1">상품 선택</label>
+    <!-- 드롭다운 메뉴의 시작. id="prod1"으로 고유 이름 지정 후 label과 연결 -->
 
-
-
+      <select id="prod1">
+        <!-- value : 사용자가 선택한 옵션이 서버로 전송될 때 실제로 전달되는 값. -->
+        <option value="special_3" selectied>선물용 3kg</option>
+        <option value="special_5">선물용 5kg</option>
+        <option value="special_10">선물용 10kg</option>
+        <option value="family_3">가정용 3kg</option>
+        <option value="family_5">가정용 5kg</option>
+        <option value="family_10">가정용 10kg</option>
+      </select>
     <hr>  
 
     <!-- 예제. 데이터 목록 만들기 -->
 
-
+  <form action="index.jsp">  
     <label for="prod2">포장 여부 </label>
-
-
-      
+      <input type="text" id="prod2" list="pack">
+        <datalist id="pack">
+          <option value="package">선물 포장</option>
+          <option value="no_package">선물 포장 안함</option>
+        </datalist>
   </form>
 </body>
 </html>
