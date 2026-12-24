@@ -22,36 +22,15 @@
 
   -->
   <style>
-      p {         
-         font-style:italic;
-      }
+      p {font-style:italic;}
+      
+      /* 클래스 선택자 .accent // h1, span 태그가 class="accent" 이므로 둘 다 선택됨 */
+      .accent { border: 1px solid black; padding: 10px; }
 
-      /* 
-        클래스 선택자 .accent
-        - HTML 태그에 class="accent" 라고 붙어 있는 요소 전부를 선택
-        - h1, span 태그가 class="accent" 이므로 둘 다 선택됨
-      */
-      .accent { 
-          border: 1px solid black; /* 영역의 바깥 테두리 선 굵기 1px ,         
-                                         solid 가는 실선,
-                                         black 선색상을 검정           
-                                     */
-          padding: 10px;
-      }
-
-
-      /* 
-        클래스 선택자 .bg
-        - class="bg" 를 가진 태그에 적용
-        - 배경색을 aqua(밝은 하늘색)으로 지정
-      */
-      .bg {
-        background-color: aqua;
-      }
-
-
+      /* 선택한요소에 배경색을 aqua 색상으로 설정 */
+      .bg { background-color: aqua;}
+      
   </style>
-
 
 </head>
 <body>
