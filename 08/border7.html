@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>원하는 꼭짓점만 둥글게 처리하기</title>
     <style>
-      div {
-        width: 200px;
-        height: 150px;
-      }
-      #round1 {
-        border: 2px solid blue; /* 박스 테두리를 파란색 실선 2px로 표시 */
+      div {width: 200px;height: 150px;border: 2px solid blue; margin-bottom: 50px;}
 
+      #round1 {
         /* 모서리 둥글게 처리 */
         border-top-left-radius: 20px;   /* 왼쪽 위 모서리만 20px 만큼 둥글게 */
         border-top-right-radius: 20px;  /* 오른쪽 위 모서리만 20px 만큼 둥글게 */
         /* 나머지 두 모서리(왼쪽 아래, 오른쪽 아래)는 직각 모서리 유지 */
       }
 
+      #round2 {border-radius:20px 40px 60px 80px;}
+      /*이것 4개 한번에 표시하면 좌측왼쪽상단부터 시계방향으로 돌아감 */
+
     </style>
   </head>
   <body>
     <div id="round1"></div>
+    <div id="round2"></div>
   </body>
 </html>

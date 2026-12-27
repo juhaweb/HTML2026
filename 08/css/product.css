@@ -29,3 +29,7 @@ div{
   /*오른쪽 아래 모서리 라운딩*/
   border-bottom-right-radius: 30px;
 }
+
+/*08-2 실습 추가...?? */
+div {border: 1px solid #222;}
+#container {width:600px; border:none;}

@@ -12,16 +12,13 @@
       브라우저가 화면 크기에 맞게 비율을 조정함
     -->
 
-    <title>Document</title>
+    <title>background-clip</title>
     <!-- 
       브라우저 탭에 표시될 제목 
     -->
 
     <style>
-      /* 
-        .desc 라는 클래스를 가진 모든 div에 적용할 공통 스타일 
-        (세 박스 모두 같은 틀을 가짐)
-      */
+
       .desc {
         border: 5px dotted #222;       /* 5픽셀 두께의 점선 테두리 (검은색 계열) */
         background-color: pink;        /* 박스 내부의 기본 배경색을 분홍색으로 */
@@ -67,11 +64,9 @@
   </head>
   <body>
     <div id="container">
-      <!-- 
-        첫 번째 박스: 배경색이 테두리까지 모두 채워짐(border-box)
-      -->
+
       <div class="desc" id="clip-border">
-        <h1>레드향</h1>
+        <h1>레드향 border-box</h1>
         <p>껍질에 붉은 빛이 돌아 <b>레드향</b>이라 불린다.</p>
         <p>
           레드향은 <em>한라봉과 귤을 교배</em>한 것으로<br />일반 귤보다 2~3배
@@ -79,12 +74,8 @@
         </p>
       </div>
 
-      <!-- 
-        두 번째 박스: 배경색이 테두리 영역은 빼고, 
-        패딩 영역까지만 채워짐(padding-box)
-      -->
       <div class="desc" id="clip-padding">
-        <h1>레드향</h1>
+        <h1>레드향 clip-padding</h1>
         <p>껍질에 붉은 빛이 돌아 <b>레드향</b>이라 불린다.</p>
         <p>
           레드향은 <em>한라봉과 귤을 교배</em>한 것으로<br />일반 귤보다 2~3배
@@ -92,12 +83,8 @@
         </p>
       </div>
 
-      <!-- 
-        세 번째 박스: 배경색이 콘텐츠 영역까지만 채워짐(content-box)
-        → 글자가 있는 부분만 분홍색, 패딩과 테두리 뒤쪽은 흰색
-      -->
       <div class="desc" id="clip-content">
-        <h1>레드향</h1>
+        <h1>레드향 content-box</h1>
         <p>껍질에 붉은 빛이 돌아 <b>레드향</b>이라 불린다.</p>
         <p>
           레드향은 <em>한라봉과 귤을 교배</em>한 것으로<br />일반 귤보다 2~3배

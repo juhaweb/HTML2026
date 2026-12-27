@@ -2,7 +2,7 @@
 <html lang="ko"> <!-- 문서 언어: 한국어 -->
 <head>
   <meta charset="UTF-8"> <!-- UTF-8 인코딩: 한글 깨짐 방지 -->
-  <title>원형 그러데이션 반복</title> <!-- 브라우저 탭에 표시될 제목 -->
+  <title>그라데이션을 이용해 패턴 만들기</title> <!-- 브라우저 탭에 표시될 제목 -->
   <style>
     div {
       width:500px;             /* div 가로 크기: 500px */
@@ -14,7 +14,7 @@
 
     .grad1 {
       background: red;  
-      /* fallback(대체용 단색 배경) → 구형 브라우저에서 표시 */
+      /* fallback(대체용 단색 배경) → css3을 지원하지 않는 구형 브라우저에서 표시 */
 
       background: repeating-linear-gradient(
         yellow,          /* 시작 색상: 노란색 */
@@ -53,7 +53,7 @@
   </style>
 </head>
 <body>
-  <div class="grad1"></div> <!-- 노랑-빨강 줄무늬 배경 -->
-  <div class="grad2"></div> <!-- 흰색-회색 동심원 패턴 배경 -->
+  <div class="grad1">repeating-linear-gradient</div> <!-- 노랑-빨강 줄무늬 배경 -->
+  <div class="grad2">repeating-radial-gradient</div> <!-- 흰색-회색 동심원 패턴 배경 -->
 </body>
 </html>

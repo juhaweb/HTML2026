@@ -18,8 +18,8 @@
   background-size: cover;
 
 
-  width:800px; /*div박스영역의 너비 설정*/
-  height: 500px; /*div박스 영역의 높이 설정*/
+  width:600px; /*div박스영역의 너비 설정*/
+  height: 400px; /*div박스 영역의 높이 설정*/
   margin: 0 auto; /*div박스를 수평으로 가운데 정렬*/
 
   /*자식 요소의 절대 위치를 위한 상대 위치 설정*/
@@ -35,10 +35,9 @@ h1 {
   /*relative값을 설정한 div상위요소를 기준으로 해서 
     위치를 지정해서 배치할떄 사용하는 값 설정 
   */
+  
   position: absolute;
-
-  right:100px; /*오른쪽에서 100px 떨어진 위치에 배치*/
-
-  bottom: 100px; /*아래쪽에서 100px 떨어진 위치에 배치*/
+  right:50px; /*오른쪽에서 50px 떨어진 위치에 배치*/
+  bottom: 50px; /*아래쪽에서 50px 떨어진 위치에 배치*/
 
 }
