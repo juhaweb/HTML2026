@@ -6,16 +6,17 @@
     <title>꼭짓점마다 따로 둥글게 처리하기</title>
 
     <style>
-      div {display: block;width: 200px; height: 100px; border: 2px solid #222; margin: 15px; background: yellow;line-height: 100px; text-align: center;}
+      div {display: inline-block;width: 120px; height: 100px; border: 2px solid #222; margin: 15px; background: yellow;line-height: 100px; text-align: center;}
 
-      .round1 { border-radius: 50px/30px; } /*  네 군데 꼭짓점을 똑같은 크기로 라운딩 */
-      .round2 { border-radius: 120px/30px; } /*  네 군데 꼭짓점을 똑같은 크기로 라운딩.  */
+      /* 네 군데 꼭짓점을 똑같은 크기로 라운딩 */
+      .round1 { border-radius: 50px/30px; } 
+      .round2 { border-radius: 120px/30px; }
 
-      /*오른쪽 아래 꼭지점을 가로 50% 세로 30% 크기로 라운딩*/
+      /* 오른쪽 아래 꼭지점을 가로 50% 세로 30% 크기로 라운딩*/
       .round3 { border-bottom-right-radius: 50% 30%; } 
       .round4 { border-radius: 0 0 50%/30% 0; } 
 
-      /*왼쪽 위 꼭지점을 가로 50px, 세로 30px 크기로 라운딩*/
+      /* 왼쪽 위 꼭지점을 가로 50px, 세로 30px 크기로 라운딩*/
       .round5 { border-top-left-radius: 50px 30px; }
       .round6 { border-radius: 50px/30px 0 0 ; }
 
@@ -26,13 +27,13 @@
     </style>
   </head>
   <body>
-    <div class="round1">1</div>
-    <div class="round2">2</div>
-    <div class="round3">3</div>
-    <div class="round4">4</div>
-    <div class="round5">5</div>
-    <div class="round6">6</div>
-    <div class="round7">7</div>
-    <div class="round8">8</div>
+    <div class="round1">.round 1</div>
+    <div class="round2">.round 2</div>
+    <div class="round3">.round 3</div>
+    <div class="round4">.round 4</div>
+    <div class="round5">.round 5</div>
+    <div class="round6">.round 6</div>
+    <div class="round7">.round 7</div>
+    <div class="round8">.round 8</div>
   </body>
 </html>
