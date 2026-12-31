@@ -54,8 +54,6 @@ body {
 	그중에서도 모든하위<label></label>요소들을 최종 선택해서 가져와서 
 	스타일 정의!
 */
-#signup label {
-	float: left; /* 왼쪽 정렬 배치*/
-	font-size: 13px;
-	width: 110px;
-}
+
+/* signup 아래의 모든 label */
+#signup label {float:left; font-size:13px; width:100px; font-weight:600;} 
